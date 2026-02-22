@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 DARK PASTEL GAME HUB · Tembak · Catur · UNO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2a1a2a 0%, #1f1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Main Menu - Dark Pastel Theme */
+        .main-menu {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(45, 35, 50, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid #6d5a6d;
+            border-radius: 60px 60px 40px 40px;
+            padding: 40px 30px 50px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px #6d5a6d80;
+        }
+
+        .game-hub-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .game-hub-header h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #d9b4c4, #b99ab3, #a889a8, #9a7b9a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px #b99ab3, 0 0 40px #8a6b8a;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 6px #1a111a);
+        }
+
+        .game-hub-header p {
+            color: #d9b4c4;
+            font-size: 1.3rem;
+            font-weight: 500;
+            background: rgba(55, 45, 55, 0.8);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 60px;
+            border: 2px solid #8a6f8a;
+            box-shadow: 0 0 15px #b99ab3;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Game Grid */
+        .game-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0 30px;
+        }
+
+        .game-card {
+            flex: 1 1 260px;
+            max-width: 320px;
+            background: rgba(65, 55, 65, 0.9);
+            border-radius: 48px;
+            padding: 30px 20px 35px;
+            border: 3px solid #8a6f8a;
+            transition: all 0.25s ease;
+            box-shadow: 0 15px 30px #1a111a;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #b99ab3;
+            box-shadow: 0 30px 40px #2a1a2a, 0 0 30px #b99ab3;
+            background: rgba(75, 60, 75, 0.95);
+        }
+
+        /* icon / ilustrasi */
+        .game-emoji {
+            font-size: 5.5rem;
+            filter: drop-shadow(0 8px 6px #1a111a);
+            margin-bottom: 15px;
+            background: #4a3a4a;
+            width: 130px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60% 40% 50% 50%;
+            border: 4px solid #b99ab3;
+            transform: rotate(-2deg);
+            transition: 0.2s;
+        }
+
+        .game-card:nth-child(1) .game-emoji { background: #5a4a5a; }  /* tembak */
+        .game-card:nth-child(2) .game-emoji { background: #4f3f4f; }  /* catur */
+        .game-card:nth-child(3) .game-emoji { background: #553f55; }  /* uno */
+
+        .game-card h2 {
+            color: #e5c4d4;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #3a2a3a;
+            margin: 10px 0 5px;
+        }
+
+        .game-badge {
+            background: #8a6f8a;
+            color: #ead0e0;
+            font-weight: bold;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 1rem;
+            margin: 10px 0 20px;
+            box-shadow: inset 0 -2px 0 #5a4a5a;
+            border: 1px solid #b99ab3;
+        }
+
+        .btn-play {
+            background: linear-gradient(to bottom, #b99ab3, #8a6f8a);
+            border: none;
+            color: #ead0e0;
+            font-size: 1.6rem;
+            font-weight: 800;
+            padding: 14px 30px;
+            width: 100%;
+            border-radius: 60px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #5a4a5a, 0 5px 20px #b99ab3;
+            transition: 0.08s linear;
+            border: 2px solid #c9aac9;
+            margin-top: 10px;
+        }
+
+        .btn-play:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #5a4a5a, 0 8px 18px #b99ab3;
+        }
+
+        /* panel info bawah */
+        .footer-note {
+            text-align: center;
+            color: #d9b4c4;
+            border-top: 2px dashed #8a6f8a;
+            padding-top: 30px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-note span {
+            color: #e5c4d4;
+            font-weight: 600;
+        }
+
+        /* Game Screen - Dark Pastel */
+        .game-screen {
+            display: none;
+            background: rgba(35, 25, 35, 0.98);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .game-window {
+            background: #3a2e3a;
+            max-width: 1000px;
+            width: 100%;
+            border-radius: 70px 70px 40px 40px;
+            border: 4px solid #b99ab3;
+            box-shadow: 0 40px 60px #1a111a, inset 0 0 40px #5a4a5a;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .game-header h2 {
+            font-size: 2.5rem;
+            color: #e5c4d4;
+            text-shadow: 2px 2px 0 #3a2a3a;
+        }
+
+        .close-btn {
+            font-size: 2rem;
+            background: #8a6f8a;
+            color: #ead0e0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid #c9aac9;
+        }
+
+        .back-home {
+            background: #8a6f8a;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            border: 3px solid #c9aac9;
+            color: #ead0e0;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 0 #5a4a5a;
+        }
+
+        .back-home:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #5a4a5a;
+        }
+
+        /* ========== GAME TEMBAK GAMBAR - DARK PASTEL ========== */
+        .shooting-game {
+            text-align: center;
+        }
+
+        .shooting-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            color: #e5c4d4;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .shooting-area {
+            background: #2a2530;
+            height: 400px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: crosshair;
+            border: 3px solid #b99ab3;
+            box-shadow: inset 0 0 30px #1a111a;
+        }
+
+        .target {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #b2809b;
+            cursor: pointer;
+            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: float 2s infinite;
+            border: 3px solid #d9b4c4;
+            box-shadow: 0 0 20px #b99ab3;
+        }
+
+        .target::after {
+            content: "🎯";
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 2px #2a1a2a);
+        }
+
+        .target:hover {
+            transform: scale(1.1);
+            background: #cfa2b8;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #3a2e3a;
+            color: #e5c4d4;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 4px solid #b99ab3;
+            box-shadow: 0 0 30px #b99ab3;
+        }
+
+        /* ========== GAME CATUR - DARK PASTEL ========== */
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            border: 4px solid #b99ab3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .chess-square {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .chess-square.light {
+            background: #4a3f4a;
+            color: #e5c4d4;
+        }
+
+        .chess-square.dark {
+            background: #2f2730;
+            color: #d9b4c4;
+        }
+
+        .chess-square.selected {
+            outline: 4px solid #cfa2b8;
+            z-index: 10;
+        }
+
+        .chess-square.valid-move {
+            position: relative;
+        }
+
+        .chess-square.valid-move::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(185, 154, 179, 0.5);
+            border-radius: 50%;
+        }
+
+        .chess-info {
+            text-align: center;
+            color: #e5c4d4;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* ========== GAME UNO - DARK PASTEL ========== */
+        .uno-game {
+            color: #e5c4d4;
+        }
+
+        .uno-table {
+            background: #332b33;
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 400px;
+            border: 3px solid #b99ab3;
+        }
+
+        .uno-player {
+            margin: 20px 0;
+            padding: 15px;
+            background: #3a2e3a;
+            border-radius: 15px;
+            border: 2px solid #8a6f8a;
+        }
+
+        .player-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #d9b4c4;
+            font-weight: bold;
+        }
+
+        .player-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            min-height: 100px;
+        }
+
+        .uno-card {
+            width: 80px;
+            height: 120px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 3px solid #c9aac9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            font-size: 1.2rem;
+        }
+
+        .uno-card:hover:not(.disabled-card) {
+            transform: translateY(-10px);
+        }
+
+        /* Dark pastel card colors */
+        .uno-card.red { background: #b2809b; color: #1a111a; }
+        .uno-card.blue { background: #809bb2; color: #1a111a; }
+        .uno-card.green { background: #80b29b; color: #1a111a; }
+        .uno-card.yellow { background: #b2a280; color: #1a111a; }
+        .uno-card.wild { background: #9b80b2; color: #1a111a; }
+
+        .disabled-card {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .current-card {
+            background: #332b33;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            border: 3px solid #b99ab3;
+        }
+
+        .top-card {
+            display: inline-block;
+            width: 100px;
+            height: 150px;
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        .uno-turn {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #d9b4c4;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN MENU - DARK PASTEL -->
+    <div class="main-menu" id="mainMenu">
+        <div class="game-hub-header">
+            <h1>🌙 DARK PASTEL HUB 🌙</h1>
+            <p>✨ 3 game dengan warna dusty pastel ✨</p>
+        </div>
+
+        <div class="game-grid">
+            <!-- TEMBAK GAMBAR -->
+            <div class="game-card">
+                <div class="game-emoji">🎯</div>
+                <h2>TEMBAK GAMBAR</h2>
+                <div class="game-badge">klik target dusty pink!</div>
+                <button class="btn-play" onclick="showGame('tembak')">MAIN</button>
+            </div>
+
+            <!-- CATUR -->
+            <div class="game-card">
+                <div class="game-emoji">♜</div>
+                <h2>CATUR</h2>
+                <div class="game-badge">drag & move</div>
+                <button class="btn-play" onclick="showGame('catur')">MAIN</button>
+            </div>
+
+            <!-- UNO -->
+            <div class="game-card">
+                <div class="game-emoji">🃏</div>
+                <h2>UNO</h2>
+                <div class="game-badge">2 pemain</div>
+                <button class="btn-play" onclick="showGame('uno')">MAIN</button>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span>💜 dark pastel aesthetic 💜</span> &nbsp; semua game bisa dimainkan!
+        </div>
+    </div>
+
+    <!-- GAME TEMBAK GAMBAR -->
+    <div class="game-screen" id="gameTembak">
+        <div class="game-window">
+            <div class="game-header">
+                <h2>🎯 TEMBAK GAMBAR DARK PASTEL</h2>
+                <div class="close-btn" onclick="hideGame('tembak')">✕</div>
+            </div>
+            
+            <div class="shooting-game">
+                <div class="shooting-stats">
+                    <div>Skor: <span id="shootingScore">0</span></div>
+                    <div>Waktu: <span id="shootingTime">30</span>s</div>
+                    <div>Tertinggi: <span id="highScore">0</span></div>
+                </div>
+                
+                <div class="shooting-area" id="shootingArea" onclick="createTarget(event)">
+                    <div id="gameOverMessage" style="display: none;" class="game-over">
+                        <h2>GAME OVER!</h2>
+                        <p>Skor akhir: <span id="finalScore">0</span></p>
+                        <button onclick="resetShootingGame()" class="back-home">MAIN LAGI</button>
+                    </div>
+                </div>
+                
+                <button onclick="resetShootingGame()" class="back-home">RESET GAME</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME CATUR -->
+    <div class="game-screen" id="gameCatur">
+        <div class="game-window">
+            <div class="game-header">
+                <h2>♜ CATUR DARK PASTEL</h2>
+                <div class="close-btn" onclick="hideGame('catur')">✕</div>
+            </div>
+            
+            <div class="chess-game">
+                <div class="chess-info" id="chessTurn">Putih giliran main</div>
+                <div class="chess-board" id="chessBoard"></div>
+                <button onclick="resetChess()" class="back-home">RESET GAME</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME UNO -->
+    <div class="game-screen" id="gameUno">
+        <div class="game-window">
+            <div class="game-header">
+                <h2>🃏 UNO DARK PASTEL (2 PLAYER)</h2>
+                <div class="close-btn" onclick="hideGame('uno')">✕</div>
+            </div>
+            
+            <div class="uno-game">
+                <div class="uno-turn" id="unoTurn">Giliran: Player 1</div>
+                
+                <div class="current-card">
+                    <h3>Kartu Atas:</h3>
+                    <div id="topCard" class="uno-card red" style="margin: 0 auto;">7</div>
+                </div>
+                
+                <div class="uno-player">
+                    <div class="player-name">Player 1 (Kartu: <span id="p1Count">7</span>)</div>
+                    <div class="player-cards" id="player1Cards"></div>
+                </div>
+                
+                <div class="uno-player">
+                    <div class="player-name">Player 2 (Kartu: <span id="p2Count">7</span>)</div>
+                    <div class="player-cards" id="player2Cards"></div>
+                </div>
+                
+                <button onclick="drawCard()" class="back-home">AMBIL KARTU</button>
+                <button onclick="resetUno()" class="back-home">RESET GAME</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== NAVIGASI ==========
+        function showGame(game) {
+            document.getElementById('mainMenu').style.display = 'none';
+            
+            if (game === 'tembak') {
+                document.getElementById('gameTembak').style.display = 'flex';
+                document.getElementById('gameCatur').style.display = 'none';
+                document.getElementById('gameUno').style.display = 'none';
+                if (!shootingInterval) startShootingGame();
+            } else if (game === 'catur') {
+                document.getElementById('gameTembak').style.display = 'none';
+                document.getElementById('gameCatur').style.display = 'flex';
+                document.getElementById('gameUno').style.display = 'none';
+                initChess();
+            } else if (game === 'uno') {
+                document.getElementById('gameTembak').style.display = 'none';
+                document.getElementById('gameCatur').style.display = 'none';
+                document.getElementById('gameUno').style.display = 'flex';
+                initUno();
+            }
+        }
+
+        function hideGame(game) {
+            document.getElementById('mainMenu').style.display = 'block';
+            document.getElementById('gameTembak').style.display = 'none';
+            document.getElementById('gameCatur').style.display = 'none';
+            document.getElementById('gameUno').style.display = 'none';
+            
+            if (game === 'tembak') {
+                clearInterval(shootingInterval);
+                shootingInterval = null;
+            }
+        }
+
+        // ========== GAME TEMBAK GAMBAR ==========
+        let shootingScore = 0;
+        let shootingTime = 30;
+        let highScore = localStorage.getItem('shootingHighScore') || 0;
+        let shootingInterval = null;
+        let targetCount = 0;
+
+        document.getElementById('highScore').textContent = highScore;
+
+        function startShootingGame() {
+            shootingScore = 0;
+            shootingTime = 30;
+            updateShootingDisplay();
+            createTarget();
+            
+            shootingInterval = setInterval(() => {
+                shootingTime--;
+                document.getElementById('shootingTime').textContent = shootingTime;
+                
+                if (shootingTime <= 0) {
+                    endShootingGame();
+                }
+            }, 1000);
+        }
+
+        function createTarget(event) {
+            if (shootingTime <= 0) return;
+            
+            const area = document.getElementById('shootingArea');
+            const target = document.createElement('div');
+            target.className = 'target';
+            
+            const x = Math.random() * (area.clientWidth - 60);
+            const y = Math.random() * (area.clientHeight - 60);
+            
+            target.style.left = x + 'px';
+            target.style.top = y + 'px';
+            target.id = 'target' + targetCount++;
+            
+            target.onclick = function(e) {
+                e.stopPropagation();
+                if (shootingTime > 0) {
+                    shootingScore += 10;
+                    document.getElementById('shootingScore').textContent = shootingScore;
+                    this.remove();
+                    createTarget();
+                }
+            };
+            
+            area.appendChild(target);
+            
+            // Hapus target lama kalau terlalu banyak
+            if (area.children.length > 5) {
+                area.removeChild(area.children[1]);
+            }
+        }
+
+        function endShootingGame() {
+            clearInterval(shootingInterval);
+            shootingInterval = null;
+            
+            if (shootingScore > highScore) {
+                highScore = shootingScore;
+                localStorage.setItem('shootingHighScore', highScore);
+                document.getElementById('highScore').textContent = highScore;
+            }
+            
+            document.getElementById('finalScore').textContent = shootingScore;
+            document.getElementById('gameOverMessage').style.display = 'block';
+        }
+
+        function resetShootingGame() {
+            const area = document.getElementById('shootingArea');
+            while (area.children.length > 1) {
+                area.removeChild(area.lastChild);
+            }
+            document.getElementById('gameOverMessage').style.display = 'none';
+            clearInterval(shootingInterval);
+            startShootingGame();
+        }
+
+        function updateShootingDisplay() {
+            document.getElementById('shootingScore').textContent = shootingScore;
+            document.getElementById('shootingTime').textContent = shootingTime;
+        }
+
+        // ========== GAME CATUR ==========
+        let chessBoard = [];
+        let selectedPiece = null;
+        let currentTurn = 'w';
+        let validMoves = [];
+
+        function initChess() {
+            chessBoard = [
+                ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
+                ['p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
+                ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
+            ];
+            currentTurn = 'w';
+            selectedPiece = null;
+            renderChessBoard();
+        }
+
+        function renderChessBoard() {
+            const board = document.getElementById('chessBoard');
+            board.innerHTML = '';
+            
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const square = document.createElement('div');
+                    square.className = `chess-square ${(row + col) % 2 === 0 ? 'light' : 'dark'}`;
+                    square.dataset.row = row;
+                    square.dataset.col = col;
+                    
+                    const piece = chessBoard[row][col];
+                    if (piece) {
+                        const pieceMap = {
+                            'r': '♜', 'n': '♞', 'b': '♝', 'q': '♛', 'k': '♚', 'p': '♟',
+                            'R': '♖', 'N': '♘', 'B': '♗', 'Q': '♕', 'K': '♔', 'P': '♙'
+                        };
+                        square.textContent = pieceMap[piece] || '';
+                    }
+                    
+                    if (selectedPiece && selectedPiece.row === row && selectedPiece.col === col) {
+                        square.classList.add('selected');
+                    }
+                    
+                    if (validMoves.some(m => m.row === row && m.col === col)) {
+                        square.classList.add('valid-move');
+                    }
+                    
+                    square.onclick = () => handleChessClick(row, col);
+                    board.appendChild(square);
+                }
+            }
+            
+            document.getElementById('chessTurn').textContent = 
+                (currentTurn === 'w' ? 'Putih' : 'Hitam') + ' giliran main';
+        }
+
+        function handleChessClick(row, col) {
+            const piece = chessBoard[row][col];
+            
+            if (selectedPiece) {
+                if (validMoves.some(m => m.row === row && m.col === col)) {
+                    chessBoard[row][col] = chessBoard[selectedPiece.row][selectedPiece.col];
+                    chessBoard[selectedPiece.row][selectedPiece.col] = '';
+                    currentTurn = currentTurn === 'w' ? 'b' : 'w';
+                }
+                selectedPiece = null;
+                validMoves = [];
+            } else if (piece && ((currentTurn === 'w' && piece === piece.toUpperCase()) ||
+                                (currentTurn === 'b' && piece === piece.toLowerCase()))) {
+                selectedPiece = { row, col };
+                validMoves = getValidMoves(row, col);
+            }
+            
+            renderChessBoard();
+        }
+
+        function getValidMoves(row, col) {
+            const moves = [];
+            const piece = chessBoard[row][col];
+            const isWhite = piece === piece.toUpperCase();
+            
+            if (piece.toLowerCase() === 'p') {
+                const dir = isWhite ? -1 : 1;
+                if (row + dir >= 0 && row + dir < 8 && !chessBoard[row + dir][col]) {
+                    moves.push({ row: row + dir, col });
+                }
+            } else {
+                for (let i = -1; i <= 1; i++) {
+                    for (let j = -1; j <= 1; j++) {
+                        if (i === 0 && j === 0) continue;
+                        const newRow = row + i;
+                        const newCol = col + j;
+                        if (newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8) {
+                            const targetPiece = chessBoard[newRow][newCol];
+                            if (!targetPiece || (isWhite !== (targetPiece === targetPiece.toUpperCase()))) {
+                                moves.push({ row: newRow, col: newCol });
+                            }
+                        }
+                    }
+                }
+            }
+            
+            return moves;
+        }
+
+        function resetChess() {
+            initChess();
+        }
+
+        // ========== GAME UNO ==========
+        let unoState = {
+            player1: [],
+            player2: [],
+            topCard: { color: 'red', value: '7' },
+            currentPlayer: 1,
+            gameActive: true
+        };
+
+        function initUno() {
+            const colors = ['red', 'blue', 'green', 'yellow'];
+            const values = ['0','1','2','3','4','5','6','7','8','9','Skip','Reverse','+2'];
+            
+            let deck = [];
+            for (let color of colors) {
+                for (let value of values) {
+                    deck.push({ color, value });
+                    if (value !== '0') deck.push({ color, value });
+                }
+            }
+            
+            for (let i = 0; i < 4; i++) {
+                deck.push({ color: 'wild', value: 'Wild' });
+                deck.push({ color: 'wild', value: '+4' });
+            }
+            
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            
+            unoState.player1 = deck.splice(0, 7);
+            unoState.player2 = deck.splice(0, 7);
+            unoState.topCard = deck.find(c => c.color !== 'wild') || { color: 'red', value: '7' };
+            unoState.currentPlayer = 1;
+            unoState.gameActive = true;
+            
+            renderUno();
+        }
+
+        function renderUno() {
+            const p1Div = document.getElementById('player1Cards');
+            p1Div.innerHTML = '';
+            unoState.player1.forEach((card, index) => {
+                const cardDiv = createCardElement(card, index, 1);
+                p1Div.appendChild(cardDiv);
+            });
+            
+            const p2Div = document.getElementById('player2Cards');
+            p2Div.innerHTML = '';
+            unoState.player2.forEach((card, index) => {
+                const cardDiv = createCardElement(card, index, 2, true);
+                p2Div.appendChild(cardDiv);
+            });
+            
+            const topCardDiv = document.getElementById('topCard');
+            topCardDiv.className = `uno-card ${unoState.topCard.color}`;
+            topCardDiv.textContent = unoState.topCard.value;
+            
+            document.getElementById('p1Count').textContent = unoState.player1.length;
+            document.getElementById('p2Count').textContent = unoState.player2.length;
+            document.getElementById('unoTurn').textContent = `Giliran: Player ${unoState.currentPlayer}`;
+        }
+
+        function createCardElement(card, index, player, hidden = false) {
+            const div = document.createElement('div');
+            div.className = `uno-card ${card.color}`;
+            
+            if (hidden) {
+                div.textContent = '🃏';
+                div.classList.add('disabled-card');
+            } else {
+                div.textContent = card.value;
+                div.onclick = () => playCard(player, index);
+            }
+            
+            return div;
+        }
+
+        function playCard(player, cardIndex) {
+            if (!unoState.gameActive) return;
+            if (player !== unoState.currentPlayer) return;
+            
+            const hand = player === 1 ? unoState.player1 : unoState.player2;
+            const card = hand[cardIndex];
+            
+            if (card.color === unoState.topCard.color || 
+                card.value === unoState.topCard.value ||
+                card.color === 'wild') {
+                
+                const playedCard = hand.splice(cardIndex, 1)[0];
+                unoState.topCard = playedCard;
+                unoState.currentPlayer = unoState.currentPlayer === 1 ? 2 : 1;
+                
+                if (hand.length === 0) {
+                    alert(`Player ${player} MENANG!`);
+                    unoState.gameActive = false;
+                }
+                
+                renderUno();
+            } else {
+                alert('Kartu tidak valid!');
+            }
+        }
+
+        function drawCard() {
+            if (!unoState.gameActive) return;
+            
+            const colors = ['red', 'blue', 'green', 'yellow'];
+            const newCard = {
+                color: colors[Math.floor(Math.random() * colors.length)],
+                value: Math.floor(Math.random() * 10).toString()
+            };
+            
+            if (unoState.currentPlayer === 1) {
+                unoState.player1.push(newCard);
+            } else {
+                unoState.player2.push(newCard);
+            }
+            
+            unoState.currentPlayer = unoState.currentPlayer === 1 ? 2 : 1;
+            renderUno();
+        }
+
+        function resetUno() {
+            initUno();
+        }
+
+        initChess();
+    </script>
+</body>
+</html>
